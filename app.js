@@ -1,27 +1,366 @@
-
 /**
  * OCG Betriebsplanverwaltung
- * Version: 0.1.1 TEST
+ * Version: 0.2.1 TEST
  * Datei: app.js
  */
+
+"use strict";
+
+let aktuellerBenutzer = null;
+let statusPruefungAktiv = false;
+let abmeldungAktiv = false;
+let sitzungsPruefungAktiv = false;
+let sitzungsTimer = null;
 
 
 /* ========================================
    01 - Initialisierung
    ======================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
   initialisiereNavigation();
   initialisiereSystemstatus();
+  initialisiereAbmeldung();
+
+  const refreshButton = document.getElementById("refreshStatus");
+
+  if (refreshButton) {
+    refreshButton.disabled = true;
+  }
+
+  const gueltigeSitzung = await pruefeSitzung();
+
+  if (!gueltigeSitzung) {
+    return;
+  }
 
   pruefeSystemstatus();
+
+  // Sitzung alle 60 Sekunden kontrollieren
+
+  sitzungsTimer = window.setInterval(function () {
+
+    pruefeSitzung();
+
+  }, 60000);
+
+  // Sitzung bei Rueckkehr zum Browserfenster pruefen
+
+  document.addEventListener("visibilitychange", function () {
+
+    if (document.visibilityState === "visible") {
+
+      pruefeSitzung();
+
+    }
+
+  });
+
+  window.addEventListener("pageshow", function (event) {
+
+    if (event.persisted) {
+
+      pruefeSitzung();
+
+    }
+
+  });
 
 });
 
 
 /* ========================================
-   02 - Navigation
+   02 - Sitzungspruefung
+   ======================================== */
+
+async function pruefeSitzung() {
+
+  if (abmeldungAktiv || sitzungsPruefungAktiv) {
+    return false;
+  }
+
+  sitzungsPruefungAktiv = true;
+
+  try {
+
+    const response = await fetch("/api/session", {
+
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000)
+
+    });
+
+    if (abmeldungAktiv) {
+      return false;
+    }
+
+    if (response.status === 401) {
+
+      zurAnmeldung();
+
+      return false;
+
+    }
+
+    if (!response.ok) {
+
+      throw new Error("Sitzungspruefung fehlgeschlagen.");
+
+    }
+
+    const daten = await response.json();
+
+    if (abmeldungAktiv) {
+      return false;
+    }
+
+    if (
+      daten.authenticated !== true ||
+      !["admin", "viewer"].includes(daten.role)
+    ) {
+
+      zurAnmeldung();
+
+      return false;
+
+    }
+
+    aktuellerBenutzer = {
+
+      username: daten.username,
+      role: daten.role,
+      canEdit: daten.role === "admin" &&
+               daten.canEdit === true,
+      expiresAt: daten.expiresAt
+
+    };
+
+    aktualisiereBenutzeranzeige();
+
+    return true;
+
+  } catch (error) {
+
+    if (!abmeldungAktiv) {
+
+      zurAnmeldung();
+
+    }
+
+    return false;
+
+  } finally {
+
+    sitzungsPruefungAktiv = false;
+
+  }
+
+}
+
+
+/* ========================================
+   03 - Benutzeranzeige
+   ======================================== */
+
+function aktualisiereBenutzeranzeige() {
+
+  if (!aktuellerBenutzer) {
+    return;
+  }
+
+  const logoutButton = document.getElementById("logoutButton");
+
+  if (aktuellerBenutzer.role === "admin") {
+
+    setzeText("userDisplay", "Administrator");
+    setzeText("userPermission", "Bearbeitungsrechte");
+
+  } else {
+
+    setzeText("userDisplay", "Betrachter");
+    setzeText("userPermission", "Nur Lesezugriff");
+
+  }
+
+  document.body.dataset.role = aktuellerBenutzer.role;
+
+  document.body.dataset.canEdit =
+    String(aktuellerBenutzer.canEdit);
+
+  if (logoutButton && !abmeldungAktiv) {
+
+    logoutButton.disabled = false;
+
+  }
+
+}
+
+
+/* ========================================
+   04 - Weiterleitung zur Anmeldung
+   ======================================== */
+
+function zurAnmeldung() {
+
+  aktuellerBenutzer = null;
+
+  delete document.body.dataset.role;
+  delete document.body.dataset.canEdit;
+
+  if (sitzungsTimer !== null) {
+
+    window.clearInterval(sitzungsTimer);
+    sitzungsTimer = null;
+
+  }
+
+  window.location.replace("/login.html");
+
+}
+
+
+/* ========================================
+   05 - Abmeldung initialisieren
+   ======================================== */
+
+function initialisiereAbmeldung() {
+
+  const button = document.getElementById("logoutButton");
+
+  if (!button) {
+    return;
+  }
+
+  button.addEventListener("click", function () {
+
+    meldeBenutzerAb();
+
+  });
+
+}
+
+
+/* ========================================
+   06 - Benutzer abmelden
+   ======================================== */
+
+async function meldeBenutzerAb() {
+
+  if (abmeldungAktiv) {
+    return;
+  }
+
+  abmeldungAktiv = true;
+
+  const button = document.getElementById("logoutButton");
+
+  if (button) {
+
+    button.disabled = true;
+    button.textContent = "Abmeldung läuft …";
+
+  }
+
+  versteckeSystemmeldung();
+
+  let erfolgreich = false;
+
+  try {
+
+    const response = await fetch("/api/logout", {
+
+      method: "POST",
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000)
+
+    });
+
+    const daten = await response.json();
+
+    if (!response.ok || daten.success !== true) {
+
+      throw new Error("Abmeldung fehlgeschlagen.");
+
+    }
+
+    erfolgreich = true;
+
+    zurAnmeldung();
+
+  } catch (error) {
+
+    zeigeSystemmeldung(
+      "Die Abmeldung ist fehlgeschlagen. Bitte erneut versuchen.",
+      "error"
+    );
+
+  } finally {
+
+    if (!erfolgreich) {
+
+      abmeldungAktiv = false;
+
+      if (button) {
+
+        button.disabled = false;
+        button.textContent = "Abmelden";
+
+      }
+
+    }
+
+  }
+
+}
+
+
+/* ========================================
+   07 - Systemmeldungen
+   ======================================== */
+
+function zeigeSystemmeldung(nachricht, typ = "") {
+
+  const element = document.getElementById("systemMessage");
+
+  if (!element) {
+    return;
+  }
+
+  element.className = "system-message";
+
+  if (typ) {
+
+    element.classList.add(typ);
+
+  }
+
+  element.textContent = nachricht;
+  element.hidden = false;
+
+}
+
+
+function versteckeSystemmeldung() {
+
+  const element = document.getElementById("systemMessage");
+
+  if (!element) {
+    return;
+  }
+
+  element.hidden = true;
+  element.textContent = "";
+  element.className = "system-message";
+
+}
+
+
+/* ========================================
+   08 - Navigation
    ======================================== */
 
 function initialisiereNavigation() {
@@ -48,7 +387,7 @@ function initialisiereNavigation() {
 
 
 /* ========================================
-   03 - Systemstatus initialisieren
+   09 - Systemstatus initialisieren
    ======================================== */
 
 function initialisiereSystemstatus() {
@@ -69,7 +408,7 @@ function initialisiereSystemstatus() {
 
 
 /* ========================================
-   04 - Statusanzeige aktualisieren
+   10 - Statusanzeige aktualisieren
    ======================================== */
 
 function setzeStatus(id, status, text) {
@@ -91,21 +430,25 @@ function setzeText(id, text) {
   const element = document.getElementById(id);
 
   if (element) {
+
     element.textContent = text;
+
   }
 
 }
 
 
 /* ========================================
-   05 - Systemstatus abfragen
+   11 - Systemstatus abfragen
    ======================================== */
-
-let statusPruefungAktiv = false;
 
 async function pruefeSystemstatus() {
 
-  if (statusPruefungAktiv) {
+  if (
+    statusPruefungAktiv ||
+    abmeldungAktiv ||
+    !aktuellerBenutzer
+  ) {
     return;
   }
 
@@ -114,8 +457,10 @@ async function pruefeSystemstatus() {
   const button = document.getElementById("refreshStatus");
 
   if (button) {
+
     button.disabled = true;
     button.textContent = "Wird geprüft...";
+
   }
 
   setzeStatus("statusVercel", "loading", "Wird geprüft");
@@ -131,10 +476,21 @@ async function pruefeSystemstatus() {
   try {
 
     const response = await fetch("/api/ping", {
+
       method: "GET",
+      credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(40000)
+
     });
+
+    if (response.status === 401) {
+
+      zurAnmeldung();
+
+      return;
+
+    }
 
     setzeStatus("statusVercel", "online", "Erreichbar");
 
@@ -163,15 +519,6 @@ async function pruefeSystemstatus() {
         "Letzte erfolgreiche Prüfung: " +
         new Date().toLocaleString("de-DE")
       );
-
-      if (daten.version) {
-
-        setzeText(
-          "appVersion",
-          "Version " + daten.version + " TEST"
-        );
-
-      }
 
     } else {
 
@@ -244,8 +591,12 @@ async function pruefeSystemstatus() {
     statusPruefungAktiv = false;
 
     if (button) {
-      button.disabled = false;
+
+      button.disabled =
+        !aktuellerBenutzer || abmeldungAktiv;
+
       button.textContent = "Status aktualisieren";
+
     }
 
   }
