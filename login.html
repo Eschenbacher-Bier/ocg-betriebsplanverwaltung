@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>OCG Betriebsplanverwaltung – Anmeldung</title>
+
+    <link rel="stylesheet" href="/login.css">
+    <script src="/login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-card">
+
+            <header class="login-header">
+
+                <div class="brand-logo">OCG</div>
+
+                <h1>Betriebsplanverwaltung</h1>
+
+                <p class="company-name">
+                    Eschenbacher Privatbrauerei
+                </p>
+
+                <span class="environment-badge">
+                    TEST
+                </span>
+
+            </header>
+
+            <div class="login-divider"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Benutzername
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Benutzername eingeben"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        maxlength="64"
+                        required
+                        autofocus
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Passwort
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Passwort eingeben"
+                            autocomplete="current-password"
+                            maxlength="256"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Passwort anzeigen"
+                            aria-pressed="false"
+                        >
+                            Anzeigen
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                    disabled
+                >
+                    Anmelden
+                </button>
+
+            </form>
+
+            <footer class="login-footer">
+
+                <span>Interner Bereich</span>
+
+                <span>Version 0.2.0 TEST</span>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
