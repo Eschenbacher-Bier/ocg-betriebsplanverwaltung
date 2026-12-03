@@ -1,1 +1,297 @@
 
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>OCG Betriebsplanverwaltung</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="/app.js" defer></script>
+
+</head>
+
+<body>
+
+  <!-- Kopfzeile -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <button id="menuToggle"
+              class="menu-toggle"
+              aria-label="Navigation umschalten"
+              aria-controls="sidebar"
+              aria-expanded="true">
+        ☰
+      </button>
+
+      <span class="brand-logo">OCG</span>
+
+      <div class="brand-title">
+        Betriebsplanverwaltung
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <span class="test-badge">TEST</span>
+
+      <span class="user-display">
+        Testoberfläche
+      </span>
+
+    </div>
+
+  </header>
+
+
+  <!-- Anwendungsbereich -->
+
+  <div class="app-layout">
+
+    <!-- Navigation -->
+
+    <aside id="sidebar" class="sidebar">
+
+      <div class="nav-heading">
+        VERWALTUNG
+      </div>
+
+      <nav class="navigation">
+
+        <button class="nav-item active"
+                data-view="dashboard">
+          <span class="nav-icon">▦</span>
+          <span>Übersicht</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="projekte" disabled>
+          <span class="nav-icon">▣</span>
+          <span>Projekte</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="plaene" disabled>
+          <span class="nav-icon">▤</span>
+          <span>Betriebspläne</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="ebenen" disabled>
+          <span class="nav-icon">▱</span>
+          <span>Zeichenebenen</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="anlagen" disabled>
+          <span class="nav-icon">⚙</span>
+          <span>Anlagen</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="symbole" disabled>
+          <span class="nav-icon">◇</span>
+          <span>Symbolbibliothek</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="dokumente" disabled>
+          <span class="nav-icon">▧</span>
+          <span>Dokumente</span>
+        </button>
+
+        <button class="nav-item"
+                data-view="exporte" disabled>
+          <span class="nav-icon">↓</span>
+          <span>Exporte</span>
+        </button>
+
+      </nav>
+
+      <div class="nav-heading">
+        SYSTEM
+      </div>
+
+      <nav class="navigation">
+
+        <button class="nav-item"
+                data-view="einstellungen" disabled>
+          <span class="nav-icon">⚙</span>
+          <span>Einstellungen</span>
+        </button>
+
+      </nav>
+
+    </aside>
+
+
+    <!-- Hauptbereich -->
+
+    <main id="mainContent" class="main-content">
+
+      <section id="view-dashboard" class="view">
+
+        <div class="page-heading">
+
+          <div>
+            <h1>Übersicht</h1>
+            <p>Digitale Betriebs- und Anlagendokumentation</p>
+          </div>
+
+          <button id="refreshStatus"
+                  class="button-secondary">
+            Status aktualisieren
+          </button>
+
+        </div>
+
+
+        <!-- Kennzahlen -->
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-label">Projekte</div>
+            <div id="statProjekte" class="stat-value">–</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Betriebspläne</div>
+            <div id="statPlaene" class="stat-value">–</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Anlagen</div>
+            <div id="statAnlagen" class="stat-value">–</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-label">Zeichenelemente</div>
+            <div id="statElemente" class="stat-value">–</div>
+          </article>
+
+        </div>
+
+
+        <!-- Systemstatus -->
+
+        <section class="panel">
+
+          <div class="panel-heading">
+            <h2>Systemstatus</h2>
+          </div>
+
+          <div class="status-list">
+
+            <div class="status-row">
+              <span>Vercel</span>
+              <span id="statusVercel"
+                    class="status pending">
+                Prüfung ausstehend
+              </span>
+            </div>
+
+            <div class="status-row">
+              <span>Google Apps Script</span>
+              <span id="statusAppsScript"
+                    class="status pending">
+                Prüfung ausstehend
+              </span>
+            </div>
+
+            <div class="status-row">
+              <span>API-Verbindung</span>
+              <span id="statusAPI"
+                    class="status pending">
+                Prüfung ausstehend
+              </span>
+            </div>
+
+            <div class="status-row">
+              <span>Datenbank</span>
+              <span id="statusDatenbank"
+                    class="status pending">
+                Noch nicht geprüft
+              </span>
+            </div>
+
+            <div class="status-row">
+              <span>Dateiverwaltung</span>
+              <span id="statusDrive"
+                    class="status pending">
+                Noch nicht geprüft
+              </span>
+            </div>
+
+            <div class="status-row">
+              <span>Antwortzeit</span>
+              <span id="statusAntwortzeit">–</span>
+            </div>
+
+          </div>
+
+          <div id="lastCheck"
+               class="last-check"
+               aria-live="polite">
+            Noch keine Statusprüfung durchgeführt.
+          </div>
+
+        </section>
+
+
+        <!-- Projektübersicht -->
+
+        <section class="panel">
+
+          <div class="panel-heading">
+            <h2>Meine Projekte</h2>
+          </div>
+
+          <div class="empty-state">
+
+            <div class="empty-icon">▣</div>
+
+            <h3>Projektverwaltung in Vorbereitung</h3>
+
+            <p>
+              Hier werden später die angelegten
+              Projekte und Betriebspläne angezeigt.
+            </p>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- Fußzeile -->
+
+  <footer class="footer">
+
+    <span>Eschenbacher Privatbrauerei</span>
+
+    <span>OCG Betriebsplanverwaltung</span>
+
+    <span id="appVersion">Version 0.1.1 TEST</span>
+
+  </footer>
+
+</body>
+
+</html>
+
