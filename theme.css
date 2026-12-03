@@ -1,0 +1,64 @@
+/* OCG Betriebsplanverwaltung */
+/* Version 0.2.0 TEST */
+/* Zentrales Eschenbacher Corporate Design */
+
+:root {
+
+    /* Unternehmensfarben */
+
+    --eb-background: #efe1c8;
+    --eb-cream: #fff9ef;
+    --eb-dark: #252321;
+    --eb-gold: #c59a61;
+    --eb-border: #dfb77f;
+
+    /* Schriftfarben */
+
+    --eb-text: #292622;
+    --eb-muted: #78634b;
+    --eb-white: #ffffff;
+
+    /* Eingabefelder und Navigation */
+
+    --eb-input: #fffdf9;
+    --eb-navigation: #ead8bb;
+    --eb-table-header: #f1e4d0;
+    --eb-divider: #e7cba5;
+
+    /* Interaktive Elemente */
+
+    --eb-dark-hover: #403a34;
+    --eb-focus: #c59a61;
+
+    /* Erfolg und Bestätigung */
+
+    --eb-success: #23633c;
+    --eb-success-background: #e9f4ec;
+    --eb-success-border: #badbc2;
+
+    /* Warnungen */
+
+    --eb-warning: #634416;
+    --eb-warning-background: #fff0d3;
+    --eb-warning-border: #d9aa65;
+
+    /* Fehler */
+
+    --eb-error: #9e2424;
+    --eb-error-background: #fbe5e5;
+    --eb-error-border: #d9b7b7;
+
+    /* Schriftart */
+
+    --eb-font: system-ui, -apple-system,
+               "Segoe UI", Arial, sans-serif;
+
+    /* Gestaltung */
+
+    --eb-radius-small: 6px;
+    --eb-radius-medium: 9px;
+    --eb-radius-large: 13px;
+
+    --eb-shadow: 0 2px 8px #6b4a2410;
+
+}
