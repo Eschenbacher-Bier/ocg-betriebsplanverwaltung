@@ -1,7 +1,7 @@
 // OCG Betriebsplanverwaltung
-// Version 0.2.0 TEST
+// Version 0.2.1 TEST
 // Datei: api/login.js
-// Benutzeranmeldung
+// Benutzeranmeldung mit Fehlerdiagnose
 
 const {
     authenticate,
@@ -41,10 +41,18 @@ module.exports = async function handler(req, res) {
     }
 
     // ========================================
+    // FEHLERDIAGNOSE
+    // ========================================
+
+    let schritt = "Initialisierung";
+
+    // ========================================
     // ANMELDUNG
     // ========================================
 
     try {
+
+        schritt = "Anfrageformat pruefen";
 
         const contentType = req.headers["content-type"] || "";
 
@@ -54,6 +62,8 @@ module.exports = async function handler(req, res) {
                 error: "Ungueltiges Anfrageformat."
             });
         }
+
+        schritt = "Anfragedaten verarbeiten";
 
         let body = req.body;
 
@@ -91,7 +101,33 @@ module.exports = async function handler(req, res) {
             });
         }
 
-        // Zugangsdaten pruefen
+        // ========================================
+        // UMGEBUNGSVARIABLEN PRUEFEN
+        // ========================================
+
+        schritt = "Umgebungsvariablen pruefen";
+
+        console.info("OCG: Login-Konfiguration", {
+            adminHashVorhanden:
+                Boolean(process.env.ADMIN_PASSWORD_HASH),
+
+            viewerHashVorhanden:
+                Boolean(process.env.VIEWER_PASSWORD_HASH),
+
+            sessionSecretVorhanden:
+                Boolean(process.env.SESSION_SECRET),
+
+            sessionSecretMindestlaenge:
+                (process.env.SESSION_SECRET || "").length >= 32
+        });
+
+        // ========================================
+        // ZUGANGSDATEN PRUEFEN
+        // ========================================
+
+        schritt = "Passwortpruefung";
+
+        console.info("OCG: Passwortpruefung gestartet.");
 
         const user = await authenticate(
             username,
@@ -99,19 +135,42 @@ module.exports = async function handler(req, res) {
         );
 
         if (!user) {
+
+            console.info("OCG: Zugangsdaten abgelehnt.");
+
             return res.status(401).json({
                 success: false,
                 error: "Benutzername oder Passwort falsch."
             });
         }
 
-        // Sitzung erstellen
+        console.info("OCG: Passwortpruefung erfolgreich.");
+
+        // ========================================
+        // SITZUNG ERSTELLEN
+        // ========================================
+
+        schritt = "Sitzung erstellen";
 
         const token = createSession(user);
 
+        console.info("OCG: Sitzung erstellt.");
+
+        // ========================================
+        // SESSION-COOKIE SETZEN
+        // ========================================
+
+        schritt = "Session-Cookie setzen";
+
         setSessionCookie(res, token);
 
-        // Erfolgreiche Anmeldung
+        console.info("OCG: Session-Cookie gesetzt.");
+
+        // ========================================
+        // ERFOLGREICHE ANMELDUNG
+        // ========================================
+
+        schritt = "Anmeldeantwort senden";
 
         return res.status(200).json({
             success: true,
@@ -121,7 +180,14 @@ module.exports = async function handler(req, res) {
 
     } catch (error) {
 
-        console.error("OCG: Interner Anmeldefehler.");
+        console.error("OCG: Interner Anmeldefehler.", {
+            schritt: schritt,
+            fehlertyp: error instanceof TypeError
+                ? "TypeError"
+                : error instanceof RangeError
+                    ? "RangeError"
+                    : "Error"
+        });
 
         return res.status(500).json({
             success: false,
