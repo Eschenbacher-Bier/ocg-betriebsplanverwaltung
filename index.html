@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 
@@ -9,8 +8,11 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
+  <meta name="robots" content="noindex, nofollow">
+
   <title>OCG Betriebsplanverwaltung</title>
 
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/style.css">
 
   <script src="/app.js" defer></script>
@@ -33,7 +35,12 @@
         ☰
       </button>
 
-      <span class="brand-logo">OCG</span>
+      <img
+        src="/assets/eschenbacher-logo.png"
+        alt="Eschenbacher Privatbrauerei"
+        class="brand-image"
+        width="150"
+      >
 
       <div class="brand-title">
         Betriebsplanverwaltung
@@ -45,9 +52,28 @@
 
       <span class="test-badge">TEST</span>
 
-      <span class="user-display">
-        Testoberfläche
-      </span>
+      <div class="user-info">
+
+        <span id="userDisplay"
+              class="user-display">
+          Sitzung wird geprüft …
+        </span>
+
+        <span id="userPermission"
+              class="user-permission">
+          –
+        </span>
+
+      </div>
+
+      <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+        disabled
+      >
+        Abmelden
+      </button>
 
     </div>
 
@@ -287,11 +313,20 @@
 
     <span>OCG Betriebsplanverwaltung</span>
 
-    <span id="appVersion">Version 0.1.1 TEST</span>
+    <span id="appVersion">Version 0.2.1 TEST</span>
 
   </footer>
+
+
+  <!-- Systemmeldungen -->
+
+  <div id="systemMessage"
+       class="system-message"
+       role="status"
+       aria-live="polite"
+       hidden>
+  </div>
 
 </body>
 
 </html>
-
