@@ -1,9 +1,10 @@
-
 /*
  * OCG Betriebsplanverwaltung
- * Version: 0.1.1 TEST
+ * Version: 0.2.1 TEST
  * Datei: style.css
+ * Eschenbacher Corporate Design
  */
+
 
 /* ========================================
    01 - Zentrale Designeinstellungen
@@ -11,34 +12,32 @@
 
 :root {
 
-  --primary: #1e293b;
-  --primary-light: #334155;
+  --primary: var(--eb-dark);
+  --primary-light: var(--eb-dark-hover);
 
-  --background: #f1f5f9;
-  --surface: #ffffff;
+  --background: var(--eb-background);
+  --surface: var(--eb-cream);
 
-  --text: #1e293b;
-  --text-muted: #64748b;
+  --text: var(--eb-text);
+  --text-muted: var(--eb-muted);
 
-  --border: #e2e8f0;
-  --accent: #2563eb;
+  --border: var(--eb-border);
+  --accent: var(--eb-gold);
 
-  --success: #15803d;
-  --success-bg: #dcfce7;
+  --success: var(--eb-success);
+  --success-bg: var(--eb-success-background);
 
-  --warning: #a16207;
-  --warning-bg: #fef3c7;
+  --warning: var(--eb-warning);
+  --warning-bg: var(--eb-warning-background);
 
-  --danger: #b91c1c;
-  --danger-bg: #fee2e2;
+  --danger: var(--eb-error);
+  --danger-bg: var(--eb-error-background);
 
   --sidebar-width: 250px;
-  --header-height: 64px;
+  --header-height: 76px;
 
-  --radius: 10px;
-
-  --shadow:
-    0 1px 3px rgba(15, 23, 42, 0.06);
+  --radius: var(--eb-radius-large);
+  --shadow: var(--eb-shadow);
 
 }
 
@@ -64,8 +63,7 @@ body {
   display: flex;
   flex-direction: column;
 
-  font-family:
-    "Segoe UI", Arial, sans-serif;
+  font-family: var(--eb-font);
 
   font-size: 14px;
   line-height: 1.5;
@@ -93,6 +91,10 @@ h1, h2, h3, p {
   margin: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 
 /* ========================================
    03 - Kopfzeile
@@ -109,12 +111,16 @@ h1, h2, h3, p {
   gap: 20px;
   padding: 12px 24px;
 
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--surface);
+  color: var(--text);
+
+  border-bottom: 1px solid var(--border);
 
   position: sticky;
   top: 0;
   z-index: 100;
+
+  box-shadow: var(--shadow);
 
 }
 
@@ -128,21 +134,28 @@ h1, h2, h3, p {
 
 }
 
-.brand-logo {
+.brand-image {
 
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  display: block;
 
-  padding-right: 14px;
-  border-right: 1px solid #64748b;
+  width: 150px;
+  max-width: 100%;
+  max-height: 52px;
+
+  height: auto;
+  object-fit: contain;
+
+  flex-shrink: 0;
 
 }
 
 .brand-title {
 
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 650;
+
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
 
 }
 
@@ -150,17 +163,17 @@ h1, h2, h3, p {
 
   border: none;
   background: transparent;
-  color: #ffffff;
+  color: var(--primary);
 
   font-size: 23px;
 
   padding: 5px 9px;
-  border-radius: 6px;
+  border-radius: var(--eb-radius-small);
 
 }
 
 .menu-toggle:hover {
-  background: var(--primary-light);
+  background: var(--eb-navigation);
 }
 
 .topbar-right {
@@ -169,12 +182,14 @@ h1, h2, h3, p {
   align-items: center;
   gap: 18px;
 
+  flex-shrink: 0;
+
 }
 
 .test-badge {
 
   padding: 4px 10px;
-  border-radius: 5px;
+  border-radius: var(--eb-radius-small);
 
   font-size: 11px;
   font-weight: 700;
@@ -183,18 +198,79 @@ h1, h2, h3, p {
   background: var(--warning-bg);
   color: var(--warning);
 
-}
-
-.user-display {
-
-  color: #cbd5e1;
-  font-size: 13px;
+  border: 1px solid var(--eb-warning-border);
 
 }
 
 
 /* ========================================
-   04 - Anwendungslayout
+   04 - Benutzeranzeige und Abmeldung
+   ======================================== */
+
+.user-info {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+
+}
+
+.user-display {
+
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+
+}
+
+.user-permission {
+
+  color: var(--text-muted);
+  font-size: 11px;
+
+}
+
+body[data-role="admin"] .user-permission {
+  color: var(--success);
+}
+
+body[data-role="viewer"] .user-permission {
+  color: var(--text-muted);
+}
+
+.logout-button {
+
+  min-height: 40px;
+  padding: 9px 16px;
+
+  border: 1px solid var(--primary);
+  border-radius: var(--eb-radius-medium);
+
+  background: var(--primary);
+  color: var(--eb-white);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: background 0.15s;
+
+}
+
+.logout-button:hover:not(:disabled) {
+  background: var(--primary-light);
+}
+
+.logout-button:disabled {
+  opacity: 0.55;
+}
+
+
+/* ========================================
+   05 - Anwendungslayout
    ======================================== */
 
 .app-layout {
@@ -240,7 +316,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   05 - Navigation
+   06 - Navigation
    ======================================== */
 
 .nav-heading {
@@ -276,8 +352,8 @@ h1, h2, h3, p {
 
   padding: 10px 12px;
 
-  border: none;
-  border-radius: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--eb-radius-medium);
 
   background: transparent;
   color: var(--text);
@@ -288,13 +364,14 @@ h1, h2, h3, p {
 }
 
 .nav-item:not(:disabled):hover {
-  background: var(--background);
+  background: var(--eb-navigation);
 }
 
-.nav-item.active {
+.nav-item.active,
+.nav-item.active:not(:disabled):hover {
 
-  background: #e2e8f0;
-  color: var(--primary);
+  background: var(--primary);
+  color: var(--eb-white);
 
   font-weight: 600;
 
@@ -319,7 +396,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   06 - Seitenüberschrift
+   07 - Seitenueberschrift
    ======================================== */
 
 .page-heading {
@@ -350,7 +427,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   07 - Schaltflächen
+   08 - Schaltflaechen
    ======================================== */
 
 .button-secondary {
@@ -358,20 +435,20 @@ h1, h2, h3, p {
   min-height: 42px;
   padding: 9px 16px;
 
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--eb-radius-medium);
 
   background: var(--surface);
   color: var(--text);
 
-  font-weight: 500;
+  font-weight: 600;
 
   transition: background 0.15s;
 
 }
 
-.button-secondary:hover {
-  background: #e2e8f0;
+.button-secondary:hover:not(:disabled) {
+  background: var(--eb-navigation);
 }
 
 .button-secondary:disabled {
@@ -380,7 +457,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   08 - Kennzahlen
+   09 - Kennzahlen
    ======================================== */
 
 .stats-grid {
@@ -424,13 +501,15 @@ h1, h2, h3, p {
   font-size: 32px;
   font-weight: 700;
 
+  color: var(--primary);
+
   font-variant-numeric: tabular-nums;
 
 }
 
 
 /* ========================================
-   09 - Inhaltsbereiche
+   10 - Inhaltsbereiche
    ======================================== */
 
 .panel {
@@ -452,6 +531,8 @@ h1, h2, h3, p {
 
   padding: 18px 22px;
 
+  background: var(--eb-table-header);
+
   border-bottom: 1px solid var(--border);
 
 }
@@ -459,13 +540,13 @@ h1, h2, h3, p {
 .panel-heading h2 {
 
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 650;
 
 }
 
 
 /* ========================================
-   10 - Systemstatus
+   11 - Systemstatus
    ======================================== */
 
 .status-list {
@@ -486,7 +567,7 @@ h1, h2, h3, p {
 
   padding: 10px 0;
 
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--eb-divider);
 
 }
 
@@ -503,7 +584,7 @@ h1, h2, h3, p {
 
   padding: 4px 10px;
 
-  border-radius: 5px;
+  border-radius: var(--eb-radius-small);
 
   font-size: 12px;
   font-weight: 500;
@@ -516,6 +597,8 @@ h1, h2, h3, p {
 
   width: 7px;
   height: 7px;
+
+  flex-shrink: 0;
 
   border-radius: 50%;
 
@@ -555,7 +638,7 @@ h1, h2, h3, p {
 
   padding: 14px 22px;
 
-  background: #f8fafc;
+  background: var(--eb-table-header);
   border-top: 1px solid var(--border);
 
   font-size: 12px;
@@ -569,7 +652,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   11 - Leere Inhaltsbereiche
+   12 - Leere Inhaltsbereiche
    ======================================== */
 
 .empty-state {
@@ -589,7 +672,7 @@ h1, h2, h3, p {
 .empty-icon {
 
   font-size: 42px;
-  color: #94a3b8;
+  color: var(--eb-gold);
 
 }
 
@@ -610,7 +693,65 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   12 - Fußzeile
+   13 - Systemmeldungen
+   ======================================== */
+
+.system-message {
+
+  position: fixed;
+
+  right: 24px;
+  bottom: 24px;
+
+  width: max-content;
+  max-width: calc(100vw - 48px);
+
+  padding: 14px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--eb-radius-medium);
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: var(--shadow);
+
+  font-size: 13px;
+
+  z-index: 200;
+
+}
+
+.system-message.error {
+
+  background: var(--eb-error-background);
+  color: var(--eb-error);
+
+  border-color: var(--eb-error-border);
+
+}
+
+.system-message.success {
+
+  background: var(--eb-success-background);
+  color: var(--eb-success);
+
+  border-color: var(--eb-success-border);
+
+}
+
+.system-message.warning {
+
+  background: var(--eb-warning-background);
+  color: var(--eb-warning);
+
+  border-color: var(--eb-warning-border);
+
+}
+
+
+/* ========================================
+   14 - Fusszeile
    ======================================== */
 
 .footer {
@@ -633,7 +774,7 @@ h1, h2, h3, p {
 
 
 /* ========================================
-   13 - Tablet-Darstellung
+   15 - Tablet-Darstellung
    ======================================== */
 
 @media (max-width: 1100px) {
@@ -651,35 +792,92 @@ h1, h2, h3, p {
       repeat(2, minmax(0, 1fr));
   }
 
+  .brand-image {
+    width: 125px;
+  }
+
+  .brand-title {
+    font-size: 15px;
+  }
+
+  .topbar-right {
+    gap: 12px;
+  }
+
 }
 
 
 /* ========================================
-   14 - Kleine Bildschirme
+   16 - Kleine Bildschirme
    ======================================== */
 
 @media (max-width: 760px) {
 
   .topbar {
+
     padding: 10px 14px;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    position: relative;
+
   }
 
   .brand {
+
     gap: 8px;
+    flex: 1 1 100%;
+
   }
 
   .brand-title {
+
     font-size: 14px;
+    padding-left: 10px;
+
     overflow-wrap: anywhere;
+
   }
 
-  .brand-logo {
-    font-size: 17px;
-    padding-right: 8px;
+  .brand-image {
+
+    width: 110px;
+    max-height: 42px;
+
+  }
+
+  .topbar-right {
+
+    width: 100%;
+
+    justify-content: space-between;
+    gap: 8px;
+
+  }
+
+  .user-info {
+
+    border-left: none;
+    padding-left: 0;
+
+    flex: 1;
+
   }
 
   .user-display {
-    display: none;
+    font-size: 12px;
+  }
+
+  .user-permission {
+    font-size: 10px;
+  }
+
+  .logout-button {
+
+    padding: 8px 12px;
+    min-height: 40px;
+
   }
 
   .app-layout {
@@ -746,6 +944,15 @@ h1, h2, h3, p {
     align-items: center;
 
     text-align: center;
+
+  }
+
+  .system-message {
+
+    right: 16px;
+    bottom: 16px;
+
+    max-width: calc(100vw - 32px);
 
   }
 
