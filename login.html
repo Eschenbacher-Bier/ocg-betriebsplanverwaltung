@@ -1,282 +1,148 @@
-/* OCG Betriebsplanverwaltung */
-/* Version 0.2.0 TEST */
-/* Datei: login.css */
+<!DOCTYPE html>
+<html lang="de">
 
+<head>
 
-/* ========================================
-   GRUNDEINSTELLUNGEN
-   ======================================== */
+    <meta charset="UTF-8">
 
-* {
-    box-sizing: border-box;
-}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-body {
-    margin: 0;
-    font-family: var(--eb-font);
-    background: var(--eb-background);
-    color: var(--eb-text);
-}
+    <meta name="robots" content="noindex, nofollow">
 
+    <title>Eschenbacher – Betriebsplanverwaltung – Anmeldung</title>
 
-/* ========================================
-   SEITENLAYOUT
-   ======================================== */
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/login.css">
 
-.login-page {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-}
+    <script src="/login.js" defer></script>
 
-.login-card {
-    width: 100%;
-    max-width: 440px;
-    background: var(--eb-cream);
-    border: 1px solid var(--eb-border);
-    border-radius: var(--eb-radius-large);
-    padding: 32px;
-    box-shadow: var(--eb-shadow);
-}
+</head>
 
+<body>
 
-/* ========================================
-   KOPFBEREICH UND LOGO
-   ======================================== */
+    <main class="login-page">
 
-.login-header {
-    text-align: center;
-}
+        <section class="login-card">
 
-.eb-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-}
+            <header class="login-header">
 
-.brand-logo {
-    display: block;
-    width: 100%;
-    max-width: 320px;
-    max-height: 110px;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto;
-}
+                <div class="eb-brand">
 
-.login-header h1 {
-    margin: 0 0 8px;
-    font-size: 23px;
-    font-weight: 700;
-    color: var(--eb-dark);
-}
+                    <img
+                        src="/assets/eschenbacher-logo.png"
+                        alt="Eschenbacher Privatbrauerei"
+                        class="brand-logo"
+                    >
 
-.company-name {
-    margin: 0;
-    font-size: 12px;
-    color: var(--eb-muted);
-}
+                    <h1>Betriebsplanverwaltung</h1>
 
-.login-divider {
-    height: 1px;
-    background: var(--eb-border);
-    margin: 26px 0;
-}
+                </div>
 
+                <p class="company-name">
+                    Version 0.2.0 · TEST
+                </p>
 
-/* ========================================
-   FORMULAR
-   ======================================== */
+            </header>
 
-.form-group {
-    margin-bottom: 20px;
-}
+            <div class="login-divider"></div>
 
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--eb-text);
-}
+            <form
+                id="loginForm"
+                method="post"
+                action="/api/login"
+            >
 
-.form-group input {
-    width: 100%;
-    height: 48px;
-    padding: 12px 14px;
-    border: 1px solid var(--eb-border);
-    border-radius: var(--eb-radius-medium);
-    background: var(--eb-input);
-    color: var(--eb-text);
-    font-family: inherit;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.15s,
-                box-shadow 0.15s;
-}
+                <div class="form-group">
 
-.form-group input::placeholder {
-    color: var(--eb-muted);
-    opacity: 0.8;
-}
+                    <label for="username">
+                        Benutzername
+                    </label>
 
-.form-group input:focus {
-    border-color: var(--eb-focus);
-    box-shadow: 0 0 0 3px #c59a6133;
-}
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Benutzername eingeben"
+                        autocomplete="username"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        maxlength="64"
+                        required
+                        autofocus
+                    >
 
+                </div>
 
-/* ========================================
-   PASSWORT ANZEIGEN
-   ======================================== */
+                <div class="form-group">
 
-.password-wrapper {
-    position: relative;
-}
+                    <label for="password">
+                        Passwort
+                    </label>
 
-.password-wrapper input {
-    padding-right: 100px;
-}
+                    <div class="password-wrapper">
 
-.password-toggle {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: var(--eb-muted);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 8px 4px;
-}
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Passwort eingeben"
+                            autocomplete="current-password"
+                            maxlength="256"
+                            required
+                        >
 
-.password-toggle:hover {
-    color: var(--eb-dark);
-}
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Passwort anzeigen"
+                            aria-pressed="false"
+                        >
+                            Anzeigen
+                        </button>
 
+                    </div>
 
-/* ========================================
-   ANMELDEBUTTON
-   ======================================== */
+                </div>
 
-.login-button {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 20px;
-    border: none;
-    border-radius: var(--eb-radius-medium);
-    background: var(--eb-dark);
-    color: var(--eb-white);
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: background 0.15s;
-}
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></div>
 
-.login-button:hover:not(:disabled) {
-    background: var(--eb-dark-hover);
-}
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                    disabled
+                >
+                    Anmelden
+                </button>
 
-.login-button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
+                <noscript>
+                    <p class="login-message error">
+                        Für die Anmeldung muss JavaScript
+                        aktiviert sein.
+                    </p>
+                </noscript>
 
-.login-button:focus-visible,
-.password-toggle:focus-visible {
-    outline: 3px solid var(--eb-focus);
-    outline-offset: 3px;
-}
+            </form>
 
+            <footer class="login-footer">
 
-/* ========================================
-   STATUS- UND FEHLERMELDUNGEN
-   ======================================== */
+                <span>Interner Bereich</span>
 
-.login-message {
-    margin-bottom: 16px;
-    padding: 12px 14px;
-    border-radius: var(--eb-radius-medium);
-    background: var(--eb-navigation);
-    color: var(--eb-text);
-    font-size: 13px;
-    line-height: 1.5;
-}
+                <span>OCG Betriebsplanverwaltung</span>
 
-.login-message.error {
-    background: var(--eb-error-background);
-    color: var(--eb-error);
-    border: 1px solid var(--eb-error-border);
-}
+            </footer>
 
-.login-message.success {
-    background: var(--eb-success-background);
-    color: var(--eb-success);
-    border: 1px solid var(--eb-success-border);
-}
+        </section>
 
-.login-message.warning {
-    background: var(--eb-warning-background);
-    color: var(--eb-warning);
-    border: 1px solid var(--eb-warning-border);
-}
+    </main>
 
-[hidden] {
-    display: none !important;
-}
-
-
-/* ========================================
-   FUSSBEREICH
-   ======================================== */
-
-.login-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px solid var(--eb-divider);
-    color: var(--eb-muted);
-    font-size: 11px;
-}
-
-
-/* ========================================
-   MOBILE DARSTELLUNG
-   ======================================== */
-
-@media (max-width: 480px) {
-
-    .login-page {
-        padding: 16px;
-    }
-
-    .login-card {
-        padding: 24px;
-    }
-
-    .brand-logo {
-        max-width: 280px;
-        max-height: 90px;
-    }
-
-    .login-header h1 {
-        font-size: 20px;
-    }
-
-    .login-footer {
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-    }
-
-}
+</body>
+</html>
